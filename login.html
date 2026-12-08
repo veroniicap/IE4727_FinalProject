@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>SATS - Login</title>
+  <meta charset="utf-8">
+  <!-- used to import the space mono font used in the whole website-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="header">
+    <h1>Super Awesome Tech Store</h1>
+    
+    <!-- links in the header-->
+     <div id="navlinks">
+      <a href="index.php">Home</a>
+      <a href="store.php">Store</a>
+      <a href="login.html">Login</a>
+      <a href="cart.php">Cart</a>
+     </div>     
+  </div>
+  <div id="herosection">
+    <p>Log into your account to view your cart, purchase history and get access to discounts, straight from us.</p>
+  </div>
+  <div id="formsection">
+    <form id="loginForm" action="login.php" method="POST" onsubmit="return validateForm()">
+      <label>Email:</label> 
+      <input type="email" name="email" id="email" placeholder="Enter Email" required> <br>
+      <label>Password:</label> 
+      <input type="password" name="password" placeholder="Enter Password" id="password" required> <br>
+      <p id="loginError" style="color:red; clear:both;"></p>
+      <p id="loginError" class="form-error"></p>
+      <button type="submit">Log In</button>
+      <button type="reset">Clear</button>
+      <br><br>
+      <center><a href="register.html">Create an Account</a></center>
+    </form>
+  </div>
+<footer>
+  <small><i>Copyright &copy; 2026 Super Awesome Tech Store</i></small><br>
+  <a href="contact@sats.com">contact@sats.com</a>
+</footer>
+</div>
+<script>
+  const messages = {
+    invalid: "Invalid email or password. Please try again.",
+    server: "Something went wrong. Please try again later."
+  };
+
+  const error = new URLSearchParams(window.location.search).get("error");
+
+  if (error && messages[error]) {
+    document.getElementById("loginError").textContent = messages[error];
+    history.replaceState(null, "", "login.html");   // clears ?error from the address bar so a refresh doesn't repeat it
+  }
+</script>
+</body>
+</html>
+
+

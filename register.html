@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>SATS - Register</title>
+  <meta charset="utf-8">
+  <!-- used to import the space mono font used in the whole website-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="header">
+    <h1>Super Awesome Tech Store</h1>
+    
+    <!-- links in the header-->
+     <div id="navlinks">
+      <a href="index.php">Home</a>
+      <a href="store.php">Store</a>
+      <a href="login.html">Login</a>
+      <a href="cart.php">Cart</a>
+     </div>     
+  </div>
+  <div id="formsection">
+    <form id="registerForm" action="register.php" method="POST" onsubmit="return validateForm()">
+      <label>Email:</label> 
+      <input type="email" name="email" id="email" placeholder="Enter Email" required> <br>
+      <label>Enter a secure password:</label> 
+      <input type="password" name="password" placeholder="Enter Password" id="password" required> <br>
+      <label>Re-enter your password:</label> 
+      <input type="password" name="confirm_password" placeholder="Re-enter Password" id="confirm_password" required> <br>
+      <p id="registerError" style="color:red; clear:both;"></p>
+      <button type="submit">Register</button>
+      <button type="reset">Clear</button>
+    </form>
+  </div>
+<footer>
+  <small><i>Copyright &copy; 2026 Super Awesome Tech Store</i></small><br>
+  <a href="contact@sats.com">contact@sats.com</a>
+</footer>
+</div>
+<script src="register.js"></script>
+</body>
+</html>
+
+
